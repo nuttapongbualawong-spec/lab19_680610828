@@ -62,15 +62,35 @@ void Unit::showStatus(){
 void Unit::newTurn(){
 	guard_on = false;
 }
+bool Unit::isDead(){
+    if(hp <= 0) return true;
+    else return false;
+}
 
+void Unit::guard(){
+    guard_on = true;
+}
 
+int Unit::heal(){
+    int h = rand()%21 + 10; // สุ่มการรักษาในช่วง 10-30
+    if(hp + h > hpmax) h = hpmax - hp; // ถ้าเกิน hpmax ให้รักษาเท่าที่เต็ม
+    hp += h;
+    return h;
+}
 
-/////////////////////////////////////////////////////////////////////////////////////
-//Write function members isDead(), guard(), heal(), beAttacked(), and attack() here//
-/////////////////////////////////////////////////////////////////////////////////////
+int Unit::beAttacked(int opp_atk){
+    int dmg;
+    if(guard_on) dmg = (opp_atk - def)/3; // ถ้าป้องกันอยู่ ลดดาเมจเหลือ 1/3
+    else dmg = opp_atk - def;
+    
+    if(dmg < 0) dmg = 0; // ถ้าดาเมจติดลบ ให้กลายเป็น 0
+    hp -= dmg;
+    return dmg;
+}
 
-
-
+int Unit::attack(Unit &opp){
+    return opp.beAttacked(atk);
+}
 void drawScene(char p_action,int p,char m_action,int m){
 	cout << "                                                       \n";
 	if(p_action == 'A'){
